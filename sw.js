@@ -4,13 +4,14 @@
    Bump CACHE_VERSION whenever index.html changes, otherwise installed
    copies keep serving the old build from cache.
 ══════════════════════════════════════════════════════════ */
-const CACHE_VERSION = 'rams-v53';
+const CACHE_VERSION = 'rams-v54';
 const APP_SHELL = [
   './',
   'index.html',       // the actual app — RAMSAPP.HTML only redirects here
   'RAMSAPP.HTML',
   'manifest.json',
-  'inter.woff2',      // the app font (v19)
+  'manrope.woff2',    // the app font (v54, SIL Open Font License)
+  'inter.woff2',      // bills and receipts keep Inter
   'logo.png',         // opening animation
   'icon-192.png',
   'icon-512.png',
