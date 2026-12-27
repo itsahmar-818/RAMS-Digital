@@ -4,7 +4,7 @@
    Bump CACHE_VERSION whenever index.html changes, otherwise installed
    copies keep serving the old build from cache.
 ══════════════════════════════════════════════════════════ */
-const CACHE_VERSION = 'rams-v74';
+const CACHE_VERSION = 'rams-v75';
 const APP_SHELL = [
   './',
   'index.html',       // the actual app — RAMSAPP.HTML only redirects here
@@ -35,7 +35,7 @@ self.addEventListener('install', (e) => {
     await cache.addAll(APP_SHELL);
     // Vendor files are best-effort (won't block install if a CDN hiccups).
     await Promise.allSettled(
-      VENDOR.map((u) => cache.add(new Request(u, { mode: 'no-cors' })).catch(() => {}))
+      VENDOR.map((u) => cache.add(u).catch(() => {}))
     );
     self.skipWaiting();
   })());
